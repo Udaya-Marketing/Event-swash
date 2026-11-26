@@ -37,7 +37,7 @@ export default function WhyUsPage() {
           </p>
           <Link className="text-link" href="/contact">Discuss your event <ArrowUpRight size={16} /></Link>
         </div>
-        <EditorialImage src={imageSet.conference} alt="Conference event with presentation screens" />
+        <EditorialImage src="/images/whyus.jpg" alt="Conference event with presentation screens" />
       </section>
       <section className="reasons-section section section-paper">
         {reasons.map(([number, title, body]) => (

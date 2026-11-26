@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { EventDatePlanner } from "@/components/event-date-planner";
 import { FaqList } from "@/components/faq-list";
-import { FinalCta, ProductCard, SectionHeading, EditorialImage } from "@/components/site-ui";
+import { FinalCta, LightingShowcase, ProductCard, SectionHeading, EditorialImage } from "@/components/site-ui";
 import { buildWhatsAppUrl, imageSet } from "@/lib/content";
-import { products } from "@/lib/products";
+import { productCategories, products } from "@/lib/products";
 
 const services = [
   {
@@ -127,10 +127,30 @@ export default function Home() {
             />
             <Link className="text-link text-link-light" href="/catalogue">View the catalogue <ArrowUpRight size={16} /></Link>
           </div>
-          <div className="product-grid home-product-grid">
-            {products.map((product, index) => (
-              <ProductCard key={product.id} product={product} index={index} />
-            ))}
+          <div className="catalogue-groups home-equipment-groups">
+            {productCategories
+              .filter((category) => category !== "All equipment")
+              .map((category) => {
+                const categoryProducts = products.filter((product) => product.category === category);
+                return (
+                  <section className="catalogue-group home-equipment-group" key={category}>
+                    <h2>{category}</h2>
+                    {categoryProducts.length > 0 ? (
+                      <div className="product-grid home-product-grid">
+                        {categoryProducts.map((product, index) => (
+                          <ProductCard key={product.id} product={product} index={index} />
+                        ))}
+                      </div>
+                    ) : (
+                      category === "Lighting" ? (
+                        <LightingShowcase />
+                      ) : (
+                        <p className="catalogue-empty-group">No listings in this group yet.</p>
+                      )
+                    )}
+                  </section>
+                );
+              })}
           </div>
           <p className="pricing-footnote">Published reference rates shown. Current prices, specifications, availability and transport are subject to confirmation. Images are illustrative and do not confirm Event Swash inventory.</p>
         </div>
@@ -215,7 +235,7 @@ export default function Home() {
           </p>
           <Link className="text-link" href="/about">Get to know Event Swash <ArrowUpRight size={16} /></Link>
         </div>
-        <EditorialImage src={imageSet.launch} alt="Event stage and lighting production" />
+        <EditorialImage src="/images/trustedAV.jpg" alt="Event stage and lighting production" />
         <div className="about-teaser-note"><span>TEAM EXPERIENCE</span><strong>4 to 6 years </strong><small> As stated by the business; verify before publication.</small></div>
       </section>
 

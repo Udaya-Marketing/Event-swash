@@ -2,12 +2,18 @@
 
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { ProductCard } from "@/components/site-ui";
+import { LightingShowcase, ProductCard } from "@/components/site-ui";
 import { productCategories, products } from "@/lib/products";
 
-export function CatalogueClient() {
+export function CatalogueClient({
+  initialCategory = "All equipment",
+  lockedCategory = false,
+}: {
+  initialCategory?: string;
+  lockedCategory?: boolean;
+}) {
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All equipment");
+  const [category, setCategory] = useState(initialCategory);
   const [sort, setSort] = useState("featured");
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -28,7 +34,7 @@ export function CatalogueClient() {
 
   return (
     <>
-      <section className="catalogue-controls" aria-label="Catalogue filters">
+      <section className={`catalogue-controls${lockedCategory ? " catalogue-controls-locked" : ""}`} aria-label="Catalogue filters">
         <label className="catalogue-search">
           <Search size={19} aria-hidden="true" />
           <span className="sr-only">Search equipment</span>
@@ -44,13 +50,15 @@ export function CatalogueClient() {
             </button>
           )}
         </label>
-        <label className="filter-select">
-          <SlidersHorizontal size={17} aria-hidden="true" />
-          <span className="sr-only">Filter by category</span>
-          <select value={category} onChange={(event) => setCategory(event.target.value)}>
-            {productCategories.map((item) => <option key={item}>{item}</option>)}
-          </select>
-        </label>
+        {!lockedCategory && (
+          <label className="filter-select">
+            <SlidersHorizontal size={17} aria-hidden="true" />
+            <span className="sr-only">Filter by category</span>
+            <select value={category} onChange={(event) => setCategory(event.target.value)}>
+              {productCategories.map((item) => <option key={item}>{item}</option>)}
+            </select>
+          </label>
+        )}
         <label className="sort-select">
           <span className="eyebrow">SORT</span>
           <select value={sort} onChange={(event) => setSort(event.target.value)}>
@@ -64,11 +72,33 @@ export function CatalogueClient() {
         <span>{filtered.length} reference listings</span>
         <span>Rates shown are subject to business confirmation</span>
       </div>
-      {filtered.length > 0 ? (
-        <div className="product-grid catalogue-grid">
-          {filtered.map((product, index) => (
-            <ProductCard key={product.id} product={product} index={index} />
-          ))}
+      {filtered.length > 0 || (category === "Lighting" && !search.trim()) ? (
+        <div className="catalogue-groups">
+          {productCategories
+            .filter((item) => item !== "All equipment")
+            .filter((item) => category === "All equipment" || item === category)
+            .map((group) => {
+              const groupProducts = filtered.filter((product) => product.category === group);
+              const groupId = group.toLowerCase().replaceAll(" ", "-");
+              return (
+                <section className="catalogue-group" key={group} id={groupId} aria-labelledby={`heading-${groupId}`}>
+                  <h2 id={`heading-${groupId}`}>{group}</h2>
+                  {groupProducts.length > 0 ? (
+                    <div className="product-grid catalogue-grid">
+                      {groupProducts.map((product, index) => (
+                        <ProductCard key={product.id} product={product} index={index} />
+                      ))}
+                    </div>
+                  ) : (
+                    group === "Lighting" ? (
+                      <LightingShowcase />
+                    ) : (
+                      <p className="catalogue-empty-group">No listings in this group yet.</p>
+                    )
+                  )}
+                </section>
+              );
+            })}
         </div>
       ) : (
         <div className="empty-state">
@@ -79,7 +109,7 @@ export function CatalogueClient() {
             className="button button-dark"
             onClick={() => {
               setSearch("");
-              setCategory("All equipment");
+              setCategory(lockedCategory ? initialCategory : "All equipment");
             }}
           >
             Clear filters

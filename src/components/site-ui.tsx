@@ -22,7 +22,7 @@ export function EditorialImage({
   loading?: "eager" | "lazy";
   sizes?: string;
 }) {
-  const fallbackSrc = "/images/event-swash-led-stage.jpg";
+  const fallbackSrc = "/images/heroimage.jpg";
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const imageSrc = failedSrc === src ? fallbackSrc : src;
 
@@ -64,6 +64,49 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         </button>
       </div>
     </article>
+  );
+}
+
+export function LightingShowcase() {
+  const examples = [
+    {
+      image: "/images/lighting.jpg",
+      alt: "Lighting truss and production lighting above an event stage",
+      title: "Stage and effect lighting",
+      description: "Lighting options for event stages and productions. Ask the team to confirm a suitable setup.",
+    },
+    {
+      image: "/images/lighting1.jpg",
+      alt: "Live event stage with lighting and screens",
+      title: "Moving-head lighting",
+      description: "Moving-head lights are listed in the event information. Confirm current options and availability.",
+    },
+  ];
+
+  return (
+    <div className="lighting-showcase">
+      <div className="product-grid catalogue-grid lighting-showcase-grid">
+        {examples.map((example, index) => (
+          <article className="product-card" key={example.title}>
+            <Link className="product-image-link" href="/contact" aria-label={`Ask about ${example.title}`}>
+              <EditorialImage src={example.image} alt={example.alt} />
+              <span className="product-index">0{index + 1}</span>
+              <span className="image-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>
+            </Link>
+            <div className="product-card-meta">
+              <span className="eyebrow">Lighting</span>
+              <h3><Link href="/contact">{example.title}</Link></h3>
+              <p className="product-price">Enquire for current rates</p>
+              <p className="product-card-description">{example.description}</p>
+              <Link className="add-button" href="/contact"><Plus size={15} /> Ask about lighting</Link>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p className="lighting-showcase-note">
+        Images are illustrative and do not confirm inventory. Ask the team about current availability.
+      </p>
+    </div>
   );
 }
 

@@ -1,14 +1,8 @@
 export type ProductCategory =
-  | "Sound Systems"
+  | "LED screen"
   | "Lighting"
-  | "LED Walls"
-  | "TVs and Displays"
-  | "Projectors"
-  | "Mixers and Microphones"
-  | "AV Accessories"
-  | "Special Effects"
-  | "Genset and Power Equipment"
-  | "Trussing and other equipment";
+  | "Sound system"
+  | "Projector";
 
 export type Product = {
   id: string;
@@ -31,7 +25,7 @@ export const products: Product[] = [
     id: "projector-3200-lumens",
     slug: "3200-lumens-projector",
     name: "3200 Lumens Projector",
-    category: "Projectors",
+    category: "Projector",
     image:
       "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=960&q=85",
     imageAlt: "Projector beam illuminating a dark presentation room",
@@ -48,7 +42,7 @@ export const products: Product[] = [
     id: "projector-short-throw",
     slug: "short-throw-projector",
     name: "Short Throw Projector",
-    category: "Projectors",
+    category: "Projector",
     image:
       "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=960&q=85",
     imageAlt: "Large presentation screen in a conference venue",
@@ -65,7 +59,7 @@ export const products: Product[] = [
     id: "mixer-soundcraft-lx7",
     slug: "soundcraft-lx7",
     name: "Soundcraft LX7",
-    category: "Mixers and Microphones",
+    category: "Sound system",
     image:
       "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=960&q=85",
     imageAlt: "Audio mixing console in a live production setting",
@@ -82,7 +76,7 @@ export const products: Product[] = [
     id: "led-wall-8x6",
     slug: "led-wall-8x6",
     name: "8 × 6 ft LED Wall",
-    category: "LED Walls",
+    category: "LED screen",
     image:
       "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=960&q=85",
     imageAlt: "Live event stage with a large LED display",
@@ -99,7 +93,7 @@ export const products: Product[] = [
     id: "led-wall-10x12",
     slug: "led-wall-10x12",
     name: "10 × 12 ft LED Wall",
-    category: "LED Walls",
+    category: "LED screen",
     image:
       "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=960&q=85",
     imageAlt: "Concert audience facing a bright stage screen",
@@ -116,7 +110,7 @@ export const products: Product[] = [
     id: "led-wall-10x20",
     slug: "led-wall-10x20",
     name: "10 × 20 ft LED Wall",
-    category: "LED Walls",
+    category: "LED screen",
     image:
       "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=960&q=85",
     imageAlt: "Wide live-music stage lit for an event",
@@ -133,7 +127,7 @@ export const products: Product[] = [
     id: "led-wall-10x30",
     slug: "led-wall-10x30",
     name: "10 × 30 ft LED Wall",
-    category: "LED Walls",
+    category: "LED screen",
     image:
       "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=960&q=85",
     imageAlt: "Wide event stage with lighting and LED screens",
@@ -150,7 +144,7 @@ export const products: Product[] = [
     id: "led-wall-p2",
     slug: "p2-led-wall",
     name: "P2 LED Wall",
-    category: "LED Walls",
+    category: "LED screen",
     image:
       "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=960&q=85",
     imageAlt: "Close view of a bright LED display at an event",
@@ -167,16 +161,10 @@ export const products: Product[] = [
 
 export const productCategories = [
   "All equipment",
-  "Sound Systems",
+  "LED screen",
   "Lighting",
-  "LED Walls",
-  "TVs and Displays",
-  "Projectors",
-  "Mixers and Microphones",
-  "AV Accessories",
-  "Special Effects",
-  "Genset and Power Equipment",
-  "Trussing and other equipment",
+  "Sound system",
+  "Projector",
 ] as const;
 
 export const formatRupees = (amount: number) =>

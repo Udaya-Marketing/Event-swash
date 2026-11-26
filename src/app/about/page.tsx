@@ -20,7 +20,7 @@ export default function AboutPage() {
         intro="An audio-visual rental partner based in Bengaluru, working across sound, lighting, trussing and LED screens."
       />
       <section className="section story-section">
-        <EditorialImage src={imageSet.rig} alt="Concert stage production with event lighting" className="story-image" loading="eager" />
+        <EditorialImage src="/images/about.jpg" alt="Concert stage production with event lighting" className="story-image" loading="eager" />
         <div className="story-copy">
           <span className="eyebrow">BENGALURU · ESTABLISHED 2023</span>
           <h2>Good events are built with care, not just equipment.</h2>

@@ -12,7 +12,10 @@ export const siteDetails = {
 
 export const navigation = [
   { href: "/#events", label: "Events" },
-  { href: "/catalogue", label: "Catalogue" },
+  { href: "/led-screen", label: "LED screen" },
+  { href: "/lighting", label: "Lighting" },
+  { href: "/sound-system", label: "Sound system" },
+  { href: "/projector", label: "Projector" },
   { href: "/why-us", label: "Why us" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
@@ -65,17 +68,17 @@ export const faqs = [
 ];
 
 export const imageSet = {
-  hero: "/images/event-swash-led-screens.jpg",
+  hero: "/images/hero.jpg",
   conference:
-    "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=85",
+    "/images/conference.jpg",
   launch:
-    "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=85",
+    "/images/launches.jpg",
   wedding:
-    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
+    "/images/wedding.jpg",
   concert:
-    "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1200&q=85",
+    "/images/concert.jpg",
   rig:
-    "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1500&q=85",
+    "/images/heroimage.jpg",
 };
 
 export const legalDrafts: Record<
