@@ -70,13 +70,13 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
 export function LightingShowcase() {
   const examples = [
     {
-      image: "/images/lighting.jpg",
+      image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=960&q=85",
       alt: "Lighting truss and production lighting above an event stage",
       title: "Stage and effect lighting",
       description: "Lighting options for event stages and productions. Ask the team to confirm a suitable setup.",
     },
     {
-      image: "/images/lighting1.jpg",
+      image: "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=960&q=85",
       alt: "Live event stage with lighting and screens",
       title: "Moving-head lighting",
       description: "Moving-head lights are listed in the event information. Confirm current options and availability.",

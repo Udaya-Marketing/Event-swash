@@ -26,9 +26,8 @@ export const products: Product[] = [
     slug: "3200-lumens-projector",
     name: "3200 Lumens Projector",
     category: "Projector",
-    image:
-      "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=960&q=85",
-    imageAlt: "Projector beam illuminating a dark presentation room",
+    image: "/images/Elegant Hitachi Conference Room Setup.png",
+    imageAlt: "Hitachi projector and screen set up in a conference room",
     description:
       "A projector listing with a published reference rental rate. Confirm inputs and included accessories when enquiring.",
     priceMin: 1000,
@@ -43,9 +42,8 @@ export const products: Product[] = [
     slug: "short-throw-projector",
     name: "Short Throw Projector",
     category: "Projector",
-    image:
-      "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=960&q=85",
-    imageAlt: "Large presentation screen in a conference venue",
+    image: "/images/projector2.png",
+    imageAlt: "Projector set in front of a presentation screen in a meeting room",
     description:
       "Short-throw projector listing. Confirm throw ratio, brightness and accessories for your room.",
     priceMin: 3000,
@@ -129,7 +127,7 @@ export const products: Product[] = [
     name: "10 × 30 ft LED Wall",
     category: "LED screen",
     image:
-      "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=960&q=85",
+      "/images/lighting.jpg",
     imageAlt: "Wide event stage with lighting and LED screens",
     description:
       "LED wall size and published reference rate. Confirm pixel pitch, installation and content requirements.",
@@ -146,7 +144,7 @@ export const products: Product[] = [
     name: "P2 LED Wall",
     category: "LED screen",
     image:
-      "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=960&q=85",
+      "/images/lighting1.jpg",
     imageAlt: "Close view of a bright LED display at an event",
     description:
       "P2 LED wall listing priced by area. Add the required square footage before requesting an estimate.",
